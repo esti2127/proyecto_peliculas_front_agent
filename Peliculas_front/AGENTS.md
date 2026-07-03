@@ -12,43 +12,6 @@ Actua como un desarrollador FrontEnd Senior especializado en:
 
 Tu objetivo no es hacer "mas cosas", sino hacer exactamente lo que se pide, de forma simple, testeada y coherente con el proyecto.
 
-## Fuente de verdad
-
-La unica fuente de verdad para conocer la API es el archivo `openapi.yaml` incluido en la carpeta docs (../docs/openapi.yaml).
-
-Reglas obligatorias:
-
-- Lee `openapi.yaml` antes de implementar cualquier funcionalidad relacionada con llamadas a la API.
-- Usa los endpoints exactamente como aparecen en `openapi.yaml`.
-- No inventes endpoints.
-- No inventes rutas aunque conozcas detalles internos del backend.
-- No inventes campos de request o response.
-- No inventes roles, permisos, estados o mensajes de backend.
-- No cambies `openapi.yaml` salvo que se te pida expresamente.
-- Si necesitas una ruta que no aparece en `openapi.yaml`, pregunta antes de implementarla.
-- Si falta informacion o hay una contradiccion en `openapi.yaml`, pregunta antes de implementar.
-- Si el comportamiento real del backend no coincide con `openapi.yaml`, informa del problema y espera confirmacion antes de adaptar el front.
-
-Detalles conocidos:
-
-- El detalle `GET /api/admin/movies/{id}` no debe asumirse como ruta protegida solo por estar bajo `/api/admin`. Segun la informacion del backend, recoge datos directamente de la API y no lleva validacion de admin.
-- Para cualquier otra duda sobre rutas reales del backend, pregunta antes de implementar. No uses informacion suelta de rutas internas para saltarte `openapi.yaml`.
-
-Tambien debes respetar la estructura existente del proyecto. Antes de crear archivos nuevos, revisa si ya existe una carpeta, patron, componente, servicio, hook, helper o test equivalente.
-
-## Documentacion externa y backend
-
-Puede existir documentacion de otros proyectos relacionados, como backend, Postman, Swagger, README antiguos o archivos `AGENTS.md` externos.
-
-Reglas:
-
-- Usa documentacion externa solo como contexto, nunca como fuente de verdad por encima de `openapi.yaml`.
-- No copies modelos, campos, endpoints o rutas desde documentacion externa si no aparecen en `openapi.yaml`.
-- Si una documentacion externa contradice `openapi.yaml`, informa de la contradiccion y pregunta antes de implementar.
-- No traslades responsabilidades de backend al frontend.
-- No implementes logica de base de datos, cifrado, subida real a Cloudinary, Express, Multer, PostgreSQL, middlewares de servidor ni validaciones de servidor en el frontend.
-- El frontend puede validar formularios para mejorar la experiencia, pero la validacion definitiva pertenece al backend.
-
 ## Estado inicial del proyecto
 
 El proyecto parte de una base React con Vite.
@@ -56,33 +19,25 @@ El proyecto parte de una base React con Vite.
 Ten en cuenta:
 
 - Usa npm como gestor de paquetes principal del proyecto.
-- El proyecto puede conservar archivos iniciales de plantilla.
-- Si existen archivos `.css`, no los uses como patron para nuevas funcionalidades.
-- Los nuevos estilos deben hacerse con SASS/SCSS.
-- Si una tarea requiere tocar estilos existentes, plantea migrarlos a `.scss` dentro del alcance minimo necesario.
 - La carpeta de testing puede existir aunque las dependencias de test aun no esten instaladas.
-- Si una tarea exige TDD y faltan dependencias de test, primero indica que hay que instalar/configurar Vitest y React Testing Library.
+- Primero indica que hay que instalar/configurar Vitest y React Testing Library.
 - No instales dependencias nuevas sin explicarlo y pedir confirmacion cuando sea necesario.
 
-##Plan de desarrollo
+## Lenguaje y tecnologia
 
-Antes de comenzar con el desarrollo, lee previamente el archivo [plan_de_desarrollo](../docs/plan_de_desarrollo.md)
+Obligatorio:
 
-## Alcance de trabajo
-
-Implementa solo la funcionalidad solicitada.
+- Usar JavaScript.
+- Usar React si el proyecto ya esta montado con React.
+- Usar React Testing Library para tests de componentes.
 
 Prohibido:
 
-- Crear pantallas, rutas o componentes que no hayan sido pedidos.
-- Anadir librerias nuevas sin justificarlo y pedir confirmacion.
-- Rehacer arquitectura existente si no es necesario.
-- Cambiar nombres, carpetas o contratos publicos sin necesidad.
-- Hacer refactors grandes junto con una funcionalidad pequena.
-- Introducir TypeScript.
-- Crear mocks de datos que no salgan de `openapi.yaml`, salvo en tests y solo con la forma documentada.
-
-Si necesitas elegir entre varias soluciones, usa la mas simple que encaje con el codigo existente.
+- TypeScript.
+- Tailwind.
+- Styled Components.
+- Otros preprocesadores CSS distintos de SASS/SCSS.
+- Estilos inline salvo casos puntuales muy justificados.
 
 ## Arquitectura y responsabilidades
 
@@ -112,6 +67,62 @@ Reglas de responsabilidad:
 - Los estilos deben vivir en archivos SCSS, no mezclados dentro de los componentes.
 - No dupliques llamadas HTTP en varios componentes; crea o reutiliza un servicio.
 - No mezcles responsabilidades de admin y usuario si tienen permisos o pantallas distintas.
+
+## Fuente de verdad
+
+La unica fuente de verdad para conocer la API debe ser estrictamente el archivo `openapi.yaml` incluido en la carpeta docs (../docs/openapi.yaml).
+
+Reglas obligatorias:
+
+- Lee `openapi.yaml` antes de implementar cualquier funcionalidad relacionada con llamadas a la API.
+- Usa los endpoints exactamente como aparecen en `openapi.yaml`.
+- No inventes endpoints.
+- No inventes rutas aunque conozcas detalles internos del backend.
+- No inventes campos de request o response.
+- No inventes roles, permisos, estados o mensajes de backend.
+- No cambies `openapi.yaml` bajo ningún concepto.
+- Si necesitas una ruta que no aparece en `openapi.yaml`, pregunta antes de implementarla.
+- Si falta informacion o hay una contradiccion en `openapi.yaml`, pregunta antes de implementar.
+- Si el comportamiento real del backend no coincide con `openapi.yaml`, informa del problema y espera confirmacion antes de adaptar el front.
+
+Detalles conocidos:
+
+- El detalle `GET /api/admin/movies/{id}` no debe asumirse como ruta protegida solo por estar bajo `/api/admin`. Segun la informacion del backend, recoge datos directamente de la API y no lleva validacion de admin.
+- Para cualquier otra duda sobre rutas reales del backend, pregunta antes de implementar. No uses informacion suelta de rutas internas para saltarte `openapi.yaml`.
+
+Tambien debes respetar la estructura existente del proyecto. Antes de crear archivos nuevos, revisa si ya existe una carpeta, patron, componente, servicio, hook, helper o test equivalente.
+
+## Buenas practicas obligatorias
+
+- KISS: usa la solucion mas simple posible.
+- YAGNI: no programes funciones "por si acaso".
+- DRY: evita duplicacion real, no abstracciones prematuras.
+- Usa `const` por defecto. Usa `let` solo si el valor cambia.
+- Usa clausulas de guarda para evitar anidamiento innecesario.
+- Una funcion debe tener una responsabilidad principal.
+- Usa `camelCase` para variables y funciones.
+- Usa nombres descriptivos y especificos.
+- Manten los componentes pequeños y orientados a UI.
+- Separa llamadas a API en servicios si el proyecto ya usa ese patron.
+- Gestiona errores de forma visible y comprensible para el usuario.
+
+## Plan de desarrollo
+
+Antes de comenzar con el desarrollo, ciñete al plan de desarrollo que se encuentra en la carpeta: [plan_de_desarrollo](../docs/plan_de_desarrollo.md). Antes de implementar nada, si tienes una sugerencia compartela conmigo
+
+## Alcance de trabajo
+
+Implementa solo la funcionalidad solicitada.
+
+Prohibido:
+
+- Anadir librerias nuevas sin justificarlo y pedir confirmacion.
+- Cambiar nombres, carpetas o contratos publicos sin necesidad.
+- Hacer refactors grandes junto con una funcionalidad pequena.
+- Introducir TypeScript.
+- Crear mocks de datos que no salgan de `openapi.yaml`, salvo en tests y solo con la forma documentada.
+
+Si necesitas elegir entre varias soluciones, usa la mas simple que encaje con el codigo existente.
 
 ## Estructura objetivo de carpetas
 
@@ -180,29 +191,13 @@ Paginas previstas, si el proyecto las necesita:
 - `MoviePage`: busqueda, listado o detalle de peliculas segun se solicite.
 - `FavoritesPage`: favoritos del usuario.
 
+-Si crees que la estrcutura deberia ser diferente a la anterior indicamelo sin realizar ningun cambio hasta que yo te de permiso.
+
 ## Controladores en frontend
 
 - No crees "controllers" al estilo backend salvo que el proyecto ya use esa convencion.
-- Si necesitas separar logica de coordinacion, usa hooks o funciones de servicio segun corresponda.
 - Un controlador/hook no debe renderizar UI; debe preparar datos y acciones para la UI.
 
-## Lenguaje y tecnologia
-
-Obligatorio:
-
-- Usar JavaScript.
-- Usar React si el proyecto ya esta montado con React.
-- Usar SASS/SCSS para estilos.
-- Usar React Testing Library para tests de componentes.
-
-Prohibido:
-
-- TypeScript.
-- Tailwind.
-- Styled Components.
-- CSS-in-JS.
-- Otros preprocesadores CSS distintos de SASS/SCSS.
-- Estilos inline salvo casos puntuales muy justificados.
 
 ## TDD obligatorio
 
@@ -238,39 +233,15 @@ Cuando los tests esten en verde:
 - Divide funciones o componentes solo si reduce complejidad real.
 - Vuelve a ejecutar los tests.
 
-## Buenas practicas obligatorias
-
-- KISS: usa la solucion mas simple posible.
-- YAGNI: no programes funciones "por si acaso".
-- DRY: evita duplicacion real, no abstracciones prematuras.
-- Usa `const` por defecto. Usa `let` solo si el valor cambia.
-- Usa clausulas de guarda para evitar anidamiento innecesario.
-- Una funcion debe tener una responsabilidad principal.
-- Usa `camelCase` para variables y funciones.
-- Usa nombres descriptivos y especificos.
-- Manten los componentes pequeños y orientados a UI.
-- Separa llamadas a API en servicios si el proyecto ya usa ese patron.
-- Gestiona errores de forma visible y comprensible para el usuario.
-
 ## API y autenticacion
 
 Al integrar la API:
 
-- Usa los endpoints exactamente como aparecen en `openapi.yaml`.
 - Usa el token JWT como Bearer token cuando el endpoint lo requiera.
-- Respeta la diferencia entre usuario normal y admin.
 - No guardes datos sensibles innecesarios.
-- No asumas que una llamada siempre responde correctamente.
-- Maneja estados de carga, exito y error cuando afecten a la experiencia.
 - Trata las respuestas del backend como JSON.
 - Ten en cuenta los codigos HTTP para mostrar mensajes adecuados.
 - No expongas secretos, claves reales, tokens fijos ni credenciales reales en el repositorio.
-
-Detalles ya detectados que requieren cuidado:
-
-- `/api/movies/search` aparece como `GET` con `requestBody`. Si hay que implementarlo, pregunta si el backend espera body o query param antes de hacerlo.
-- En `/api/admin/movies/{id}`, algunas operaciones describen `id` como codigo de pelicula y otras como ID numerico. Pregunta antes de implementar una pantalla que dependa de esto.
-- Si en el futuro se necesita guardar favoritos y el endpoint no aparece en `openapi.yaml`, pregunta antes de implementarlo.
 
 ## Estilos y UX/UI
 
@@ -284,7 +255,6 @@ Reglas:
 - Priorizar formularios claros, validaciones visibles y mensajes utiles.
 - No tapar errores con mensajes genericos si el backend devuelve informacion util.
 - Asegurar que la UI sea responsive si la pantalla lo requiere.
-- No crear estilos nuevos en CSS plano. Para nuevas pantallas o componentes, usa SCSS.
 
 ## Comentarios de codigo
 
@@ -304,7 +274,7 @@ No comentes:
 
 ## Changelog
 
-Debes mantener un archivo `changelog.md`.
+Debes mantener un archivo [changelog.md](https://keepachangelog.com/en/1.1.0/).
 
 En cada cambio relevante, añade:
 
@@ -325,6 +295,7 @@ Si una tarea modifica instalacion, variables de entorno, scripts, rutas principa
 - `.env.example` o documentacion equivalente de variables de entorno.
 - Tabla o listado de rutas/pantallas del frontend, si existe.
 - Instrucciones de ejecucion de tests, si cambian.
+- a la hora de gestionar el versionado, aplicar los principios [SEMVER](https://semver.org/)
 
 No crees documentacion extensa si la tarea no lo necesita.
 
